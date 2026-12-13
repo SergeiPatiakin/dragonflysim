@@ -1,0 +1,11 @@
+<!-- DragonFlySim favicon: the view at load. Orange haze sky with the small sun, the dark dune band, the pale interdune. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8783a"/><stop offset="1" stop-color="#e6ac64"/></linearGradient>
+  <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="url(#s)"/>
+    <circle cx="44" cy="20" r="3" fill="#fff4dc"/>
+    <path d="M0 40 Q 16 30 32 38 T 64 35 V64 H0Z" fill="#4c3d31"/>
+    <path d="M0 50 Q 20 46 40 50 T 64 49 V64 H0Z" fill="#8c7a66"/>
+  </g>
+</svg>

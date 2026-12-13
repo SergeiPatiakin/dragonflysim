@@ -1,0 +1,238 @@
+/* All UI text is icy pale cyan. The text that sits on the scene with no background (HUD, status line)
+   also gets a glow of the same colour; buttons and panels have backgrounds and no glow. */
+:root {
+  --ice: #dcfdff;
+  --ice-glow: 0 0 6px rgba(220, 253, 255, 0.9);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Two centred lines at the top: flight data (H or the pause menu's HUD button toggles it), then status. */
+#hud-line1,
+#hud-line2 {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  color: var(--ice);
+  text-shadow: var(--ice-glow);
+  /* 24 px, smaller on narrow (phone) screens so it keeps clear of the buttons on the right. */
+  font-size: clamp(12px, 3.2vw, 24px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#hud-line2 {
+  top: calc(20px + env(safe-area-inset-top) + 2 * clamp(12px, 3.2vw, 24px));
+}
+
+/* Corner buttons, same on desktop and touch. Top corner, never the middle of the view. */
+/* Flush with the right edge (in landscape that side is safe-area padding, not a gesture zone), but
+   NOT with the top: iPhone browsers keep taps near the top and bottom edges for their toolbars and
+   system gestures (Control Center), so a button touching the top edge stopped receiving taps. */
+#buttons {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* In flight only PAUSE is shown; the rest appear while paused, stacked down the right edge below
+   RESUME (which stays where PAUSE was), clear of the status line on narrow phones. */
+#btn-pause {
+  order: -1;
+}
+
+body:not(.paused) #buttons button:not(#btn-pause) {
+  display: none;
+}
+
+#buttons button {
+  padding: 6px calc(9px + env(safe-area-inset-right)) 6px 9px;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ice);
+  /* Translucent dark background with an ice border; PAUSE / RESUME have their red / green tint below. */
+  background: rgba(30, 15, 5, 0.45);
+  border: 1px solid var(--ice);
+  border-right: none;
+  border-radius: 5px 0 0 5px;
+}
+
+/* Apple's minimum touch target is 44 pt; PAUSE is the one button used mid-flight. */
+/* PAUSE has the other buttons' background; RESUME is tinted green (go), same 0.45 alpha. */
+#buttons #btn-pause {
+  min-width: 76px;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+body.paused #buttons #btn-pause {
+  background: rgba(28, 90, 30, 0.45);
+}
+
+/* --- Virtual sticks --- */
+#touch {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+body[data-input="touch"] #touch {
+  display: block;
+}
+
+/* Hint rings show the real stick size (--stick-r, set from touch.ts) and sit as far into the bottom
+   corners as full travel allows, so thumbs rest at the edges and cover as little of the view as possible. */
+.stick-hint {
+  position: absolute;
+  bottom: calc(var(--stick-edge) + env(safe-area-inset-bottom));
+  width: calc(2 * var(--stick-r));
+  height: calc(2 * var(--stick-r));
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 227, 194, 0.28);
+  border-radius: 50%;
+  transition: opacity 1.5s;
+}
+
+.stick-hint.left {
+  left: calc(var(--stick-edge) + env(safe-area-inset-left));
+}
+
+.stick-hint.right {
+  right: calc(var(--stick-edge) + env(safe-area-inset-right));
+}
+
+#touch.hints-faded .stick-hint {
+  opacity: 0;
+}
+
+.stick-base,
+.stick-knob {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: none;
+}
+
+.stick-base {
+  border: 2px solid rgba(255, 227, 194, 0.3);
+  background: rgba(30, 15, 5, 0.12);
+}
+
+.stick-knob {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 227, 194, 0.35);
+}
+
+.stick-base.active,
+.stick-knob.active {
+  display: block;
+}
+
+/* --- Controls panel (pause menu → CONTROLS), centred: the sim is paused while it shows --- */
+#help,
+#credits {
+  position: fixed;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  padding: 10px 14px;
+  color: var(--ice);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#help .help-title,
+#credits .help-title {
+  margin-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ice);
+  opacity: 0.85;
+}
+
+#help dl,
+#credits dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 14px;
+  margin: 0;
+}
+
+#help dt,
+#credits dt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#help dd,
+#credits dd {
+  margin: 0;
+}
+
+/* Show the column for the input in use (data-input follows the last-used input). */
+#help .for-touch,
+body[data-input="touch"] #help .for-keys {
+  display: none;
+}
+
+body[data-input="touch"] #help .for-touch {
+  display: inline;
+}
+
+/* Phones: keep the controls panel compact and below the PAUSED line. */
+@media (max-height: 500px) {
+  #help,
+  #credits {
+    top: 60%;
+    padding: 6px 12px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+}
+
+#rotate {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ice);
+  background: rgba(0, 0, 0, 0.8);
+  font-size: 18px;
+}
+
+@media (orientation: portrait) {
+  body[data-input="touch"] #rotate {
+    display: flex;
+  }
+}

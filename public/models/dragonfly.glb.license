@@ -1,0 +1,8 @@
+SPDX-FileCopyrightText: Emil van Dam
+SPDX-License-Identifier: CC-BY-4.0
+
+"NASA Dragonfly Octocopter" by Emil van Dam
+Source: https://sketchfab.com/3d-models/nasa-dragonfly-octocopter-fa2d23cbce6642598f5e6e6f65b8b312
+License: https://creativecommons.org/licenses/by/4.0/
+This file is unmodified. Scaling, the antenna pose and blade recolouring are
+applied at runtime in src/drone/droneModel.ts.

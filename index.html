@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DragonFlySim</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="hud-line1"></div>
+    <div id="hud-line2"></div>
+    <div id="touch"></div>
+    <div id="buttons">
+      <button id="btn-fullscreen">FULL</button>
+      <button id="btn-camera">CAM</button>
+      <button id="btn-hud">HUD</button>
+      <button id="btn-controls">CONTROLS</button>
+      <button id="btn-credits">CREDITS</button>
+      <!-- Last: the one destructive action, away from RESUME. -->
+      <button id="btn-reset">RESET</button>
+      <button id="btn-pause">PAUSE</button>
+    </div>
+    <!-- Controls panel (pause menu → CONTROLS). Each row shows the keys with a keyboard and the touch control on
+         touch screens (style.css, by body[data-input]). Deliberately left out (2026-12-06): arming (throttle up)
+         and disarming (throttle held down after landing), which are intuitive, and RESET, a button in the same
+         menu as this panel. -->
+    <div id="help" class="hidden">
+      <div class="help-title">Controls</div>
+      <dl>
+        <dt><span class="for-keys">W / S</span><span class="for-touch">Left stick ↑ / ↓</span></dt><dd>Climb / descend</dd>
+        <dt><span class="for-keys">A / D</span><span class="for-touch">Left stick ← / →</span></dt><dd>Yaw left / right</dd>
+        <dt><span class="for-keys">↑ / ↓</span><span class="for-touch">Right stick ↑ / ↓</span></dt><dd>Pitch forward / back</dd>
+        <dt><span class="for-keys">← / →</span><span class="for-touch">Right stick ← / →</span></dt><dd>Roll left / right</dd>
+        <dt><span class="for-keys">P</span><span class="for-touch">PAUSE</span></dt><dd>Pause / resume</dd>
+        <dt><span class="for-keys">C</span><span class="for-touch">CAM</span></dt><dd>Toggle camera</dd>
+        <dt><span class="for-keys">F</span><span class="for-touch">FULL</span></dt><dd>Full screen</dd>
+        <dt><span class="for-keys">H</span><span class="for-touch">HUD</span></dt><dd>Toggle HUD</dd>
+      </dl>
+    </div>
+    <!-- The drone model is CC BY 4.0: distributing it requires this credit (docs/user-guide.md, "Credits"). -->
+    <div id="credits" class="hidden">
+      <div class="help-title">Credits</div>
+      <dl>
+        <dt>Simulator</dt><dd>Sergei Patiakin</dd>
+        <dt>Rotorcraft model</dt><dd>Emil van Dam, CC BY 4.0</dd>
+      </dl>
+    </div>
+    <div id="rotate">Turn your device to landscape</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
